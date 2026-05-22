@@ -1,0 +1,58 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>juego-nuevo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">juego-nuevo</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <form [formGroup]=form (ngSubmit)="guardar()">
+    <ion-item>
+      <ion-input
+        label="Nombre del juego"
+        labelPlacement="floating"
+        formControlName="name"
+      >
+      </ion-input>
+    </ion-item>
+
+    @if(form.controls.name.touched && form.controls.name.hasError('required')) {
+      <ion-text color="danger">
+        <p>El nombre es requerido</p>
+      </ion-text>
+    }
+
+    @if(form.controls.name.touched && form.controls.name.hasError('minlength')) {
+      <ion-text color="danger">
+        <p>El nombre debe tener al menos 3 caracteres</p>
+      </ion-text>
+    }
+    @if (error()) {
+      <ion-text color="danger">
+        <p>{{ error() }}</p>
+      </ion-text>
+    }
+
+    <ion-button 
+    type="submit"
+    expand="block"
+      [disabled]="guardado()"
+    >
+    @if (guardado()) {
+      Guardando...
+    } @else {
+      Guardar
+    }
+    </ion-button>
+  </form>
+
+</ion-content>
